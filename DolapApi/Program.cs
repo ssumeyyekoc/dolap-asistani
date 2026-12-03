@@ -6,6 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Yayın ortamı (Render vb.) portu PORT değişkeniyle verir
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port))
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
 // Veritabanı: şimdilik tek dosyalık SQLite
 builder.Services.AddDbContext<DolapContext>(o => o.UseSqlite("Data Source=dolap.db"));
 

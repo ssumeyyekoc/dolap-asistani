@@ -18,6 +18,9 @@ dotnet run --urls http://localhost:5000
 ```
 Mobil: `DolapApp/OKU.txt` içindeki kurulum adımlarını izle (`DolapApp` klasörü, yeni bir .NET MAUI projesine kopyalanacak dosyaları içerir).
 
+## Yayınlama
+Bkz. [YAYIN.md](YAYIN.md) (Render üzerinde ücretsiz).
+
 ## API uç noktaları
 | Yöntem | Adres | Ne yapar |
 |---|---|---|
@@ -31,6 +34,5 @@ Mobil: `DolapApp/OKU.txt` içindeki kurulum adımlarını izle (`DolapApp` klas�
 
 ## Yapılacaklar
 - Kullanıcı girişi
-- API'nin internete yayınlanması
 - Gerçek hava durumu servisi
 - Google Play kapalı test
