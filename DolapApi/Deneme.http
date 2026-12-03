@@ -1,0 +1,43 @@
+@adres = http://localhost:5000
+
+### Çalışıyor mu?
+GET {{adres}}/
+
+### Parça ekle (üst)
+POST {{adres}}/api/parcalar
+Content-Type: application/json
+
+{ "ad": "Beyaz gömlek", "tur": "Ust", "renk": "Beyaz", "mevsim": "Hepsi", "ortam": "Gunluk" }
+
+### Parça ekle (alt)
+POST {{adres}}/api/parcalar
+Content-Type: application/json
+
+{ "ad": "Mavi kot", "tur": "Alt", "renk": "Mavi", "mevsim": "Hepsi", "ortam": "Gunluk" }
+
+### Parça ekle (ayakkabı)
+POST {{adres}}/api/parcalar
+Content-Type: application/json
+
+{ "ad": "Beyaz spor ayakkabı", "tur": "Ayakkabi", "renk": "Beyaz", "mevsim": "Hepsi", "ortam": "Gunluk" }
+
+### Parça ekle (dış giyim)
+POST {{adres}}/api/parcalar
+Content-Type: application/json
+
+{ "ad": "Siyah mont", "tur": "Dis", "renk": "Siyah", "mevsim": "Kis", "ortam": "Gunluk" }
+
+### Dolabı listele
+GET {{adres}}/api/parcalar
+
+### Kombin öner (10 derece, günlük)
+GET {{adres}}/api/kombin/oner?sicaklik=10&ortam=Gunluk
+
+### Kombini kaydet (parça numaralarını listeden bakıp yaz)
+POST {{adres}}/api/kombinler
+Content-Type: application/json
+
+{ "ad": "Okul kombinim", "parcaIdleri": [1, 2, 3] }
+
+### Kayıtlı kombinler
+GET {{adres}}/api/kombinler

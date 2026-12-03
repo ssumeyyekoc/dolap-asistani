@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="DolapApp.Views.DolabimPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:DolapApp.Models"
+             Title="Dolabım">
+
+    <Grid RowDefinitions="*,Auto" RowSpacing="12" Padding="16">
+
+        <CollectionView x:Name="ParcaListesi"
+                        EmptyView="Dolabın boş. İlk parçanı ekle.">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Parca">
+                    <Border Padding="14" Stroke="LightGray" StrokeShape="RoundRectangle 12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Ad}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Ozet}" FontSize="13" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Sil" Clicked="SilTiklandi" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="Parça ekle" Clicked="EkleTiklandi" />
+    </Grid>
+</ContentPage>

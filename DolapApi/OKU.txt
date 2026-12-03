@@ -1,0 +1,33 @@
+DOLAP ASİSTANI - API (1. SÜRÜM)
+
+ÇALIŞTIRMA
+1) .NET 10 SDK kurulu olmalı. Terminalde bu klasörde:
+     dotnet run --urls http://localhost:5000
+2) Tarayıcıda http://localhost:5000 açılınca "Dolap Asistanı API çalışıyor" yazmalı.
+3) Deneme.http dosyasını Visual Studio'da veya VS Code'da (REST Client eklentisi) aç,
+   isteklerin üstündeki "Send Request" bağlantısına tıkla.
+
+UÇ NOKTALAR
+GET    /api/parcalar                      dolabı listeler
+POST   /api/parcalar                      parça ekler
+DELETE /api/parcalar/{id}                 parça siler
+GET    /api/kombin/oner?sicaklik=10&ortam=Gunluk   kombin önerir
+GET    /api/kombinler                     kayıtlı kombinler
+POST   /api/kombinler                     kombini kaydeder
+DELETE /api/kombinler/{id}                kombini siler
+
+DEĞERLER
+tur:    Ust, Alt, Elbise, Dis, Ayakkabi
+mevsim: Hepsi, Yaz, Gecis, Kis
+ortam:  Gunluk, Resmi, Spor
+
+GIT'E YÜKLEME
+  git init
+  git add .
+  git commit -m "Dolap Asistanı API iskeleti"
+  (GitHub'da depo açıp adresini formdaki "Git deposu" satırına yaz)
+
+ŞİMDİLİK YOK (sonraki adımlar)
+- Kullanıcı girişi (herkes aynı dolabı görür)
+- API'nin internete yayınlanması
+- Mobil uygulamanın API'ye bağlanması

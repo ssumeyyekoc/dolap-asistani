@@ -1,0 +1,30 @@
+DOLAP ASİSTANI - MOBİL UYGULAMA (.NET 10 MAUI)
+
+KURULUM
+1) Visual Studio'da yeni proje aç: ".NET MAUI App".
+   Proje adı tam olarak: DolapApp   Framework: .NET 10
+2) Bu klasördeki Models, Services ve Views klasörlerini projeye kopyala.
+3) Projedeki AppShell.xaml ve AppShell.xaml.cs dosyalarını buradakilerle değiştir.
+4) ANDROID İÇİN ŞART: Platforms/Android/AndroidManifest.xml dosyasını aç,
+   <application ...> etiketine şunu ekle (API şimdilik http olduğu için):
+       android:usesCleartextTraffic="true"
+5) Önce API'yi çalıştır (DolapApi klasöründe):
+       dotnet run --urls http://localhost:5000
+6) Sonra uygulamayı Android emülatöründe çalıştır. Emülatör API'ye 10.0.2.2 adresiyle ulaşır.
+
+GERÇEK TELEFONDA DENEMEK İÇİN
+- API'yi şöyle başlat:  dotnet run --urls http://0.0.0.0:5000
+- Services/ApiServisi.cs içindeki Adres satırına bilgisayarının IP adresini yaz
+  (örn. http://192.168.1.20:5000). Telefon ve bilgisayar aynı Wi-Fi'de olmalı.
+
+DENEME SIRASI
+1) Dolabım sekmesinde "Parça ekle" ile 4-5 parça ekle (üst, alt, ayakkabı, dış giyim).
+2) Bugün sekmesinde sıcaklık yaz, ortam seç, "Kombin öner" de.
+3) "Bu kombini kaydet" ile kaydet, Kaydettiklerim sekmesinde gör.
+
+ŞİMDİLİK YOK
+Kullanıcı girişi, fotoğraf, gerçek hava durumu ve API'nin internete yayınlanması.
+
+GIT (mobil ders teslimi için)
+Teslimi dondurmak istediğinde:  git tag v1
+Bitirme için yeni dal aç:       git checkout -b bitirme
