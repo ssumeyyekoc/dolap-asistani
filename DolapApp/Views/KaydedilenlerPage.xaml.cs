@@ -24,7 +24,7 @@ public partial class KaydedilenlerPage : ContentPage
         }
         catch
         {
-            await DisplayAlertAsync("Bağlantı hatası",
+            await DisplayAlert("Bağlantı hatası",
                 "Sunucuya ulaşılamadı. API çalışıyor mu?", "Tamam");
         }
     }
@@ -34,7 +34,7 @@ public partial class KaydedilenlerPage : ContentPage
         if (sender is not Button { BindingContext: KayitliKombin kombin })
             return;
 
-        bool onay = await DisplayAlertAsync("Kombini sil",
+        bool onay = await DisplayAlert("Kombini sil",
             $"\"{kombin.Ad}\" silinsin mi?", "Sil", "Vazgeç");
         if (!onay)
             return;
@@ -45,7 +45,7 @@ public partial class KaydedilenlerPage : ContentPage
         }
         catch
         {
-            await DisplayAlertAsync("Hata", "Silinemedi, bağlantıyı kontrol et.", "Tamam");
+            await DisplayAlert("Hata", "Silinemedi, bağlantıyı kontrol et.", "Tamam");
         }
 
         await Yukle();

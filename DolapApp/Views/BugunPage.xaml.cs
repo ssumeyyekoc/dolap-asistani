@@ -18,7 +18,7 @@ public partial class BugunPage : ContentPage
     {
         if (!int.TryParse(SicaklikGirisi.Text, out int sicaklik) || sicaklik < -30 || sicaklik > 50)
         {
-            await DisplayAlertAsync("Sıcaklık", "-30 ile 50 arasında bir sayı yaz.", "Tamam");
+            await DisplayAlert("Sıcaklık", "-30 ile 50 arasında bir sayı yaz.", "Tamam");
             return;
         }
 
@@ -28,7 +28,7 @@ public partial class BugunPage : ContentPage
         }
         catch
         {
-            await DisplayAlertAsync("Bağlantı hatası",
+            await DisplayAlert("Bağlantı hatası",
                 "Sunucuya ulaşılamadı. API çalışıyor mu?", "Tamam");
             return;
         }
@@ -57,12 +57,12 @@ public partial class BugunPage : ContentPage
         try
         {
             bool basarili = await ApiServisi.KombinKaydet(ad.Trim(), oneri.Parcalar.Select(p => p.Id).ToList());
-            await DisplayAlertAsync(basarili ? "Kaydedildi" : "Hata",
+            await DisplayAlert(basarili ? "Kaydedildi" : "Hata",
                 basarili ? "Kombin Kaydettiklerim sekmesine eklendi." : "Kaydedilemedi.", "Tamam");
         }
         catch
         {
-            await DisplayAlertAsync("Bağlantı hatası",
+            await DisplayAlert("Bağlantı hatası",
                 "Sunucuya ulaşılamadı. API çalışıyor mu?", "Tamam");
         }
     }

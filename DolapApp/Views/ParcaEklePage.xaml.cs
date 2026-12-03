@@ -24,7 +24,7 @@ public partial class ParcaEklePage : ContentPage
             string.IsNullOrWhiteSpace(RenkGirisi.Text) ||
             TurSecici.SelectedIndex < 0)
         {
-            await DisplayAlertAsync("Eksik bilgi",
+            await DisplayAlert("Eksik bilgi",
                 "Ad, tür ve renk alanlarını doldurun.", "Tamam");
             return;
         }
@@ -41,13 +41,13 @@ public partial class ParcaEklePage : ContentPage
             bool basarili = await ApiServisi.ParcaEkle(istek);
             if (!basarili)
             {
-                await DisplayAlertAsync("Hata", "Parça eklenemedi.", "Tamam");
+                await DisplayAlert("Hata", "Parça eklenemedi.", "Tamam");
                 return;
             }
         }
         catch
         {
-            await DisplayAlertAsync("Bağlantı hatası",
+            await DisplayAlert("Bağlantı hatası",
                 "Sunucuya ulaşılamadı. API çalışıyor mu?", "Tamam");
             return;
         }

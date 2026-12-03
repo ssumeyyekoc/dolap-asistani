@@ -25,7 +25,7 @@ public partial class DolabimPage : ContentPage
         }
         catch
         {
-            await DisplayAlertAsync("Bağlantı hatası",
+            await DisplayAlert("Bağlantı hatası",
                 "Sunucuya ulaşılamadı. API çalışıyor mu?", "Tamam");
         }
     }
@@ -40,7 +40,7 @@ public partial class DolabimPage : ContentPage
         if (sender is not Button { BindingContext: Parca parca })
             return;
 
-        bool onay = await DisplayAlertAsync("Parçayı sil",
+        bool onay = await DisplayAlert("Parçayı sil",
             $"\"{parca.Ad}\" dolaptan silinsin mi?", "Sil", "Vazgeç");
         if (!onay)
             return;
@@ -51,7 +51,7 @@ public partial class DolabimPage : ContentPage
         }
         catch
         {
-            await DisplayAlertAsync("Hata", "Silinemedi, bağlantıyı kontrol et.", "Tamam");
+            await DisplayAlert("Hata", "Silinemedi, bağlantıyı kontrol et.", "Tamam");
         }
 
         await Yukle();

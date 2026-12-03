@@ -1,7 +1,7 @@
 DOLAP ASİSTANI - API (1. SÜRÜM)
 
 ÇALIŞTIRMA
-1) .NET 10 SDK kurulu olmalı. Terminalde bu klasörde:
+1) .NET 8 SDK kurulu olmalı. Terminalde bu klasörde:
      dotnet run --urls http://localhost:5000
 2) Tarayıcıda http://localhost:5000 açılınca "Dolap Asistanı API çalışıyor" yazmalı.
 3) Deneme.http dosyasını Visual Studio'da veya VS Code'da (REST Client eklentisi) aç,

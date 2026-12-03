@@ -1,8 +1,8 @@
-DOLAP ASİSTANI - MOBİL UYGULAMA (.NET 10 MAUI)
+DOLAP ASİSTANI - MOBİL UYGULAMA (.NET 8 MAUI)
 
 KURULUM
 1) Visual Studio'da yeni proje aç: ".NET MAUI App".
-   Proje adı tam olarak: DolapApp   Framework: .NET 10
+   Proje adı tam olarak: DolapApp   Framework: .NET 8
 2) Bu klasördeki Models, Services ve Views klasörlerini projeye kopyala.
 3) Projedeki AppShell.xaml ve AppShell.xaml.cs dosyalarını buradakilerle değiştir.
 4) ANDROID İÇİN ŞART: Platforms/Android/AndroidManifest.xml dosyasını aç,
