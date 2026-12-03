@@ -36,3 +36,6 @@ Bkz. [YAYIN.md](YAYIN.md) (Render üzerinde ücretsiz).
 - Kullanıcı girişi
 - Gerçek hava durumu servisi
 - Google Play kapalı test
+
+## Mobil projeyi kurma (Mac)
+`bash mobil-kur.sh` komutu boş bir MAUI projesi üretip ekranları üstüne koyar. Önce `sudo dotnet workload install maui` gerekir.
