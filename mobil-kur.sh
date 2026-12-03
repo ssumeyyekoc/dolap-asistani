@@ -21,11 +21,12 @@ dotnet new maui -n DolapApp -o .maui-gecici
 cp -Rn .maui-gecici/. DolapApp/
 rm -rf .maui-gecici
 
-# iOS: yerel (http) API'ye bağlanmaya izin ver
-PLIST=DolapApp/Platforms/iOS/Info.plist
-if [ -f "$PLIST" ] && ! grep -q NSAllowsLocalNetworking "$PLIST"; then
-  perl -0pi -e 's#</dict>\s*</plist>#\t<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSAllowsLocalNetworking</key>\n\t\t<true/>\n\t</dict>\n</dict>\n</plist>#' "$PLIST"
-fi
+# iOS ve Mac: yerel (http) API'ye bağlanmaya izin ver
+for PLIST in DolapApp/Platforms/iOS/Info.plist DolapApp/Platforms/MacCatalyst/Info.plist; do
+  if [ -f "$PLIST" ] && ! grep -q NSAllowsLocalNetworking "$PLIST"; then
+    perl -0pi -e 's#</dict>\s*</plist>#\t<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSAllowsLocalNetworking</key>\n\t\t<true/>\n\t</dict>\n</dict>\n</plist>#' "$PLIST"
+  fi
+done
 
 # Android: http API'ye bağlanmaya izin ver
 MANIFEST=DolapApp/Platforms/Android/AndroidManifest.xml
@@ -35,4 +36,4 @@ fi
 
 echo ""
 echo "Tamam. Mobil proje hazır: DolapApp klasörü."
-echo "Şimdi DolapApp klasörünü VS Code ile aç ve iPhone simülatöründe çalıştır."
+echo "Şimdi DolapApp klasörünü VS Code ile aç ve \"My Mac (Mac Catalyst)\" hedefiyle çalıştır."
