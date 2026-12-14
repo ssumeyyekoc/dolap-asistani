@@ -2,7 +2,7 @@
 
 Kullanıcının dolabındaki kıyafetleri kaydettiği ve hava sıcaklığı ile ortama (günlük, resmi, spor) göre dolabındaki parçalardan kombin önerisi aldığı mobil uygulama.
 
-- **Mobil:** .NET MAUI (`DolapApp/`)
+- **Mobil:** Flutter (`mobil/`)
 - **Arka yüz (API):** ASP.NET Core Web API + SQLite (`DolapApi/`)
 
 ## Özellikler (sürüm 1)
@@ -16,7 +16,27 @@ API:
 cd DolapApi
 dotnet run --urls http://localhost:5000
 ```
-Mobil: `DolapApp/OKU.txt` içindeki kurulum adımlarını izle (`DolapApp` klasörü, yeni bir .NET MAUI projesine kopyalanacak dosyaları içerir).
+Mobil (ilk seferde bir kez, Flutter kurulu olmalı):
+```
+bash mobil/kur.sh
+```
+Sonra her seferinde, API çalışırken:
+```
+cd mobil
+flutter run
+```
+Android emülatörü bilgisayardaki API'ye `10.0.2.2` adresiyle, iOS simülatörü `localhost` ile ulaşır. Uygulama bunu kendisi seçer. API internete yüklenince adresi `mobil/lib/api_servisi.dart` içindeki `canliAdres` satırına yaz.
+
+Testler: `cd mobil && flutter test`
+
+## Mobil kod düzeni
+| Dosya | Ne var |
+|---|---|
+| `lib/main.dart` | Uygulama ve alttaki üç sekme |
+| `lib/modeller.dart` | Parça, kombin önerisi, kayıtlı kombin |
+| `lib/api_servisi.dart` | API ile konuşan tek yer |
+| `lib/ortak.dart` | Ortak parçalar (silme sorusu, hata ve boş görünümleri) |
+| `lib/ekranlar/` | Dolabım, Parça Ekle, Bugün, Kaydettiklerim ekranları |
 
 ## Yayınlama
 Bkz. [YAYIN.md](YAYIN.md) (Render üzerinde ücretsiz).
@@ -35,7 +55,4 @@ Bkz. [YAYIN.md](YAYIN.md) (Render üzerinde ücretsiz).
 ## Yapılacaklar
 - Kullanıcı girişi
 - Gerçek hava durumu servisi
-- App Store'da yayın
-
-## Mobil projeyi kurma (Mac)
-`bash mobil-kur.sh` komutu boş bir MAUI projesi üretip ekranları üstüne koyar. Önce `sudo dotnet workload install maui` gerekir.
+- Google Play'de yayın

@@ -9,10 +9,11 @@ Depodaki `Dockerfile` ve `render.yaml` bu iş için hazır.
    Tarayıcıda açınca "Sanal Dolabım API çalışıyor" yazmalı.
 5. Bu adresi iki yere yaz:
    - Haftalık takip formundaki **API adresi** satırına
-   - `DolapApp/Services/ApiServisi.cs` içindeki `CanliAdres` satırına
+   - `mobil/lib/api_servisi.dart` içindeki `canliAdres` satırına
 
 ## Bilmen gerekenler
 - Ücretsiz planda API 15 dakika kullanılmazsa uyur, ilk istek 30-60 saniye gecikebilir. Sunumdan önce adresi bir kez aç.
-- Ücretsiz planda disk kalıcı değildir; API yeniden başlayınca SQLite verileri sıfırlanır.
-  Ders teslimi için sorun değil, bitirme için gerçek bir veritabanına (PostgreSQL) geçeriz.
-- Canlı adres `https` olduğu için Android'de `usesCleartextTraffic` ayarına artık gerek kalmaz.
+- Ücretsiz planda disk kalıcı değildir; API uyuduğunda, yeniden başladığında veya yeniden
+  yüklendiğinde SQLite verileri sıfırlanır. Kalıcı veri için PostgreSQL'e geçmek gerekir.
+- Canlı adres `https` olduğu için Play Store sürümünde ek bir bağlantı izni gerekmez
+  (`http` izni sadece geliştirme sürümünde açık).
