@@ -10,7 +10,7 @@ public static class ApiServisi
 {
     // Android emülatöründe bilgisayarın localhost'u 10.0.2.2'dir.
     // Gerçek telefonda bilgisayarın IP adresini yaz (örn. http://192.168.1.20:5000).
-    // API internette yayınlandığında adresi buraya yaz (örn. https://dolap-asistani-api.onrender.com).
+    // API internette yayınlandığında adresi buraya yaz (örn. https://sanal-dolabim-api.onrender.com).
     // Boş bırakılırsa bilgisayardaki yerel API kullanılır.
     private const string CanliAdres = "";
 

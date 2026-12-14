@@ -26,7 +26,7 @@ using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.GetRequiredService<DolapContext>().Database.EnsureCreated();
 }
 
-app.MapGet("/", () => "Dolap Asistanı API çalışıyor");
+app.MapGet("/", () => "Sanal Dolabım API çalışıyor");
 
 // ---------- Parçalar ----------
 

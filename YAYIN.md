@@ -5,8 +5,8 @@ Depodaki `Dockerfile` ve `render.yaml` bu iş için hazır.
 1. https://render.com adresine **GitHub ile** giriş yap.
 2. **New +** > **Blueprint** seç, `dolap-asistani` deposunu bağla.
 3. `render.yaml` otomatik okunur, **Apply** de. İlk kurulum birkaç dakika sürer.
-4. Bitince Render sana `https://dolap-asistani-api.onrender.com` gibi bir adres verir.
-   Tarayıcıda açınca "Dolap Asistanı API çalışıyor" yazmalı.
+4. Bitince Render sana `https://sanal-dolabim-api.onrender.com` gibi bir adres verir.
+   Tarayıcıda açınca "Sanal Dolabım API çalışıyor" yazmalı.
 5. Bu adresi iki yere yaz:
    - Haftalık takip formundaki **API adresi** satırına
    - `DolapApp/Services/ApiServisi.cs` içindeki `CanliAdres` satırına

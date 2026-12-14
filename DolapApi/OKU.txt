@@ -3,7 +3,7 @@ DOLAP ASİSTANI - API (1. SÜRÜM)
 ÇALIŞTIRMA
 1) .NET 8 SDK kurulu olmalı. Terminalde bu klasörde:
      dotnet run --urls http://localhost:5000
-2) Tarayıcıda http://localhost:5000 açılınca "Dolap Asistanı API çalışıyor" yazmalı.
+2) Tarayıcıda http://localhost:5000 açılınca "Sanal Dolabım API çalışıyor" yazmalı.
 3) Deneme.http dosyasını Visual Studio'da veya VS Code'da (REST Client eklentisi) aç,
    isteklerin üstündeki "Send Request" bağlantısına tıkla.
 
@@ -24,7 +24,7 @@ ortam:  Gunluk, Resmi, Spor
 GIT'E YÜKLEME
   git init
   git add .
-  git commit -m "Dolap Asistanı API iskeleti"
+  git commit -m "Sanal Dolabım API iskeleti"
   (GitHub'da depo açıp adresini formdaki "Git deposu" satırına yaz)
 
 ŞİMDİLİK YOK (sonraki adımlar)

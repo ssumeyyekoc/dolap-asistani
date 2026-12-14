@@ -1,6 +1,7 @@
 #!/bin/bash
-# Dolap Asistanı mobil projesini kurar: boş bir .NET MAUI projesi üretir,
-# bizim ekranlarımızı üstüne koyar ve gerekli bağlantı izinlerini ekler.
+# Sanal Dolabım mobil projesini kurar: boş bir .NET MAUI projesi üretir,
+# bizim ekranlarımızı üstüne koyar, uygulama adını ayarlar ve gerekli
+# bağlantı izinlerini ekler.
 # Kullanım (depo klasöründeyken):  bash mobil-kur.sh
 set -e
 cd "$(dirname "$0")"
@@ -20,6 +21,12 @@ dotnet new maui -n DolapApp -o .maui-gecici
 # Şablon dosyalarını kopyala; bizim dosyalarımız (AppShell, Views...) ezilmez
 cp -Rn .maui-gecici/. DolapApp/
 rm -rf .maui-gecici
+
+# Telefonun ana ekranında görünen ad (şablon bunu "DolapApp" yapar)
+PROJE=DolapApp/DolapApp.csproj
+if [ -f "$PROJE" ]; then
+  perl -pi -e 's#<ApplicationTitle>.*?</ApplicationTitle>#<ApplicationTitle>Sanal Dolabım</ApplicationTitle>#' "$PROJE"
+fi
 
 # iOS ve Mac: yerel (http) API'ye bağlanmaya izin ver
 for PLIST in DolapApp/Platforms/iOS/Info.plist DolapApp/Platforms/MacCatalyst/Info.plist; do

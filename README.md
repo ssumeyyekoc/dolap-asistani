@@ -1,4 +1,4 @@
-# Dolap Asistanı
+# Sanal Dolabım
 
 Kullanıcının dolabındaki kıyafetleri kaydettiği ve hava sıcaklığı ile ortama (günlük, resmi, spor) göre dolabındaki parçalardan kombin önerisi aldığı mobil uygulama.
 
@@ -35,7 +35,7 @@ Bkz. [YAYIN.md](YAYIN.md) (Render üzerinde ücretsiz).
 ## Yapılacaklar
 - Kullanıcı girişi
 - Gerçek hava durumu servisi
-- Google Play kapalı test
+- App Store'da yayın
 
 ## Mobil projeyi kurma (Mac)
 `bash mobil-kur.sh` komutu boş bir MAUI projesi üretip ekranları üstüne koyar. Önce `sudo dotnet workload install maui` gerekir.

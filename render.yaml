@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dolap-asistani-api
+    name: sanal-dolabim-api
     runtime: docker
     plan: free
     healthCheckPath: /
