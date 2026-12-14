@@ -3,7 +3,7 @@
 Kullanıcının dolabındaki kıyafetleri kaydettiği ve hava sıcaklığı ile ortama (günlük, resmi, spor) göre dolabındaki parçalardan kombin önerisi aldığı mobil uygulama.
 
 - **Mobil:** Flutter (`mobil/`)
-- **Arka yüz (API):** ASP.NET Core Web API + SQLite (`DolapApi/`)
+- **Arka yüz (API):** ASP.NET Core Web API + PostgreSQL (internette) / SQLite (bilgisayarda) (`DolapApi/`)
 
 ## Özellikler (sürüm 1)
 - Dolaba parça ekleme, listeleme, silme

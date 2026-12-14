@@ -3,6 +3,7 @@ using DolapApi.Data;
 using DolapApi.Models;
 using DolapApi.Services;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,8 +12,13 @@ var port = Environment.GetEnvironmentVariable("PORT");
 if (!string.IsNullOrEmpty(port))
     builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
-// Veritabanı: şimdilik tek dosyalık SQLite
-builder.Services.AddDbContext<DolapContext>(o => o.UseSqlite("Data Source=dolap.db"));
+// Veritabanı: internette (Render) PostgreSQL, bilgisayarda tek dosyalık SQLite.
+// Render, PostgreSQL adresini DATABASE_URL değişkeniyle verir.
+var veritabaniAdresi = Environment.GetEnvironmentVariable("DATABASE_URL");
+if (!string.IsNullOrEmpty(veritabaniAdresi))
+    builder.Services.AddDbContext<DolapContext>(o => o.UseNpgsql(PostgresBaglantisi(veritabaniAdresi)));
+else
+    builder.Services.AddDbContext<DolapContext>(o => o.UseSqlite("Data Source=dolap.db"));
 
 // Enum değerleri JSON'da sayı yerine yazı olarak gelsin ve gitsin ("Ust", "Gunluk")
 builder.Services.ConfigureHttpJsonOptions(o =>
@@ -131,3 +137,23 @@ app.MapDelete("/api/kombinler/{id:int}", async (int id, DolapContext db) =>
 });
 
 app.Run();
+
+// Render adresi "postgresql://kullanici:sifre@sunucu:port/veritabani" biçiminde verir,
+// Npgsql ise "Host=...;Username=..." biçimini ister. Bu fonksiyon çevirir.
+static string PostgresBaglantisi(string adres)
+{
+    if (!adres.StartsWith("postgres://") && !adres.StartsWith("postgresql://"))
+        return adres; // Zaten Npgsql biçimindeyse olduğu gibi kullan
+
+    var uri = new Uri(adres);
+    var kullanici = uri.UserInfo.Split(':', 2);
+    var baglanti = new NpgsqlConnectionStringBuilder
+    {
+        Host = uri.Host,
+        Port = uri.Port > 0 ? uri.Port : 5432,
+        Username = Uri.UnescapeDataString(kullanici[0]),
+        Password = kullanici.Length > 1 ? Uri.UnescapeDataString(kullanici[1]) : "",
+        Database = uri.AbsolutePath.TrimStart('/')
+    };
+    return baglanti.ConnectionString;
+}
